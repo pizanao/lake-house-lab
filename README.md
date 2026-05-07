@@ -165,6 +165,6 @@ MIT
 
 Desenvolvido por **Daniel Pizani** · 2026
 
-Django · dbt Core · DuckDB · Ollama · Claude API · React
+Django · dbt Core · DuckDB · Ollama · React
 
 </div>
