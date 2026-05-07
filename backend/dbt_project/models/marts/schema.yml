@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: cities_by_region
+    description: "Resumo de municípios por região — camada gold"
+    columns:
+      - name: regiao
+        description: "Nome da região"
+        tests:
+          - not_null
+          - unique
+      - name: total_municipios
+        description: "Total de municípios na região"
+        tests:
+          - not_null
+      - name: total_estados
+        description: "Total de estados na região"
+        tests:
+          - not_null
+
+  - name: employee_analytics
+    description: "Métricas de RH por departamento — camada gold"
+    columns:
+      - name: departamento
+        description: "Nome do departamento"
+        tests:
+          - not_null
+          - unique
+      - name: total_funcionarios
+        description: "Total de funcionários no departamento"
+        tests:
+          - not_null
+      - name: salario_medio
+        description: "Salário médio do departamento"
+        tests:
+          - not_null

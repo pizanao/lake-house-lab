@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Django
+*.sqlite3
+staticfiles/
+*.log
+
+# Testes
+.pytest_cache/
+
+# Frontend
+node_modules/
+.vite/
+frontend/dist/
+
+# Editores / OS
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.claude/
+*.swp
+.DS_Store
+
+# Dados locais, exports e artefatos gerados
+/data/
+/backend/data/runtime/
+/backend/data/uploads/
+/backend/data/exports/
+/backend/data/dumps/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# dbt
+/dbt_project/
+/backend/dbt_project/target/
+/backend/dbt_project/dbt_packages/
+/backend/dbt_project/logs/
+/backend/dbt_project/.user.yml
+
+# Memórias/contexto local de agentes
+/memory/
+
+/backend/celerybeat-schedule

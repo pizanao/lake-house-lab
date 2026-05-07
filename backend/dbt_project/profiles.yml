@@ -1,0 +1,8 @@
+lakehouse_lab:
+  outputs:
+    dev:
+      type: duckdb
+      path: /app/data/lakehouse.duckdb
+      extensions:
+        - parquet
+  target: dev

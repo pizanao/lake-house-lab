@@ -1,0 +1,77 @@
+name: lakehouse_stack
+
+volumes:
+  lakehouse_data:
+    driver: local
+
+services:
+  backend:
+    container_name: lakehouse-back
+    restart: unless-stopped
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+      - lakehouse_data:/app/data
+    command: >
+      sh -c "python manage.py collectstatic --noinput &&
+             python manage.py migrate --noinput &&
+             python manage.py runserver 0.0.0.0:8003"
+    ports:
+      - "8003:8003"
+    env_file: .env
+    depends_on:
+      - redis
+
+  celery:
+    container_name: lakehouse-work
+    restart: unless-stopped
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+      - lakehouse_data:/app/data
+    command: celery -A config worker -l info --concurrency=2
+    env_file: .env
+    depends_on:
+      - redis
+
+  celery-beat:
+    container_name: lakehouse-beat
+    restart: unless-stopped
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+      - lakehouse_data:/app/data
+    command: celery -A config beat -l info
+    env_file: .env
+    depends_on:
+      - redis
+
+  frontend:
+    container_name: lakehouse-front
+    env_file: .env
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5103:5103"
+    depends_on:
+      - backend
+
+  redis:
+    container_name: lakehouse-redis
+    image: redis:latest
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5

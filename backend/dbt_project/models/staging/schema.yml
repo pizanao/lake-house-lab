@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_cities
+    description: "Municípios IBGE padronizados — camada staging"
+    columns:
+      - name: city_id
+        description: "ID único do município (IBGE)"
+        tests:
+          - not_null
+          - unique
+      - name: city_name
+        description: "Nome do município"
+        tests:
+          - not_null
+      - name: state_code
+        description: "Sigla do estado (UF)"
+        tests:
+          - not_null
+      - name: state_name
+        description: "Nome do estado"
+        tests:
+          - not_null
+      - name: region_name
+        description: "Nome da região (Norte, Nordeste, etc.)"
+        tests:
+          - not_null
+
+  - name: stg_employees
+    description: "Funcionários padronizados — camada staging"
+    columns:
+      - name: employee_name
+        description: "Nome do funcionário"
+        tests:
+          - not_null
+          - unique
+      - name: department
+        description: "Departamento"
+        tests:
+          - not_null
+      - name: salary
+        description: "Salário (decimal)"
+        tests:
+          - not_null
